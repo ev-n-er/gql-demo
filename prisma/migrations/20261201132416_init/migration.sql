@@ -23,7 +23,7 @@ CREATE TABLE "transactions" (
     "id" SERIAL NOT NULL,
     "account_from" INTEGER,
     "account_to" INTEGER,
-    "amount" DOUBLE PRECISION NOT NULL,
+    "amount" BIGINT NOT NULL,
     "status" "transaction_status" NOT NULL,
     "parent_id" INTEGER,
     "created_at" TIMESTAMPTZ(3) NOT NULL,
