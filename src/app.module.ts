@@ -4,6 +4,9 @@ import { Module } from '@nestjs/common';
 import { GraphQLModule } from '@nestjs/graphql';
 import { AppResolver } from './app.resolver.js';
 import { PrismaModule } from './prisma/prisma.module.js';
+import { WalletService } from './services/wallet.js';
+import { DirectiveLocation, GraphQLDirective } from 'graphql';
+import { DIRECTIVE_NAME, asDecimalStringDirectiveTransformer } from './directives/asDecimalString.js';
 
 @Module({
   imports: [
@@ -12,9 +15,19 @@ import { PrismaModule } from './prisma/prisma.module.js';
       autoSchemaFile: true,
       playground: false,
       plugins: [ApolloServerPluginLandingPageLocalDefault()],
+      transformSchema: schema => asDecimalStringDirectiveTransformer(schema),
+      buildSchemaOptions: {
+        directives: [
+          new GraphQLDirective({
+            name: DIRECTIVE_NAME,
+            locations: [DirectiveLocation.FIELD_DEFINITION],
+          }),
+        ],
+      },
     }),
     PrismaModule,
+
   ],
-  providers: [AppResolver],
+  providers: [AppResolver, WalletService],
 })
-export class AppModule {}
+export class AppModule { }
